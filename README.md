@@ -35,3 +35,64 @@ pytest -k "heap or bisect"
 - `tests/test_structures.py` — sets, dicts, counters, default dicts.
 - `tests/test_algos.py` — two-sum, sliding window, binary search, heaps, rotation.
 - `tests/test_strings.py` — common string ops.
+
+
+## To run specific tests
+
+Use pytest “node ids” and `-k` expressions.
+
+Run a single file:
+
+```bash
+pytest tests/test_algos.py
+```
+
+Run one test function:
+
+```bash
+pytest tests/test_algos.py::test_two_sum_indices
+```
+
+Run a test method in a class:
+
+```bash
+pytest tests/test_algos.py::TestBasics::test_two_sum_indices
+```
+
+Run tests whose names match a substring:
+
+```bash
+pytest -k "two_sum_indices"
+pytest -k "two_sum and not slow"
+```
+
+Run by marker:
+
+```bash
+pytest -m "slow"
+pytest -m "not slow"
+```
+
+List node ids to copy-paste:
+
+```bash
+pytest --collect-only -q
+```
+
+Re-run only last failures:
+
+```bash
+pytest -lf
+```
+
+Increase detail when running a single test:
+
+```bash
+pytest -vv tests/test_algos.py::test_two_sum_indices
+```
+
+Parametrized cases: run only one parameter by node id or `-k` filter, e.g.
+
+```bash
+pytest -k "test_rotate_right and [k=3]"
+```
